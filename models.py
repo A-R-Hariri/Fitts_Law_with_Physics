@@ -17,9 +17,9 @@ class MHCNN(nn.Module):
         self.conv2 = nn.Conv1d(ch, 32, 8, dilation=2, padding='same')
         self.conv3 = nn.Conv1d(ch, 32, 8, dilation=4, padding='same')
         self.conv4 = nn.Conv1d(96, 128, 4, dilation=1, padding='same')
-        self.pool  = nn.AdaptiveAvgPool1d(1)
-        self.fc1        = nn.Linear(128, 128)
-        self.fc_emb     = nn.Linear(128, emb_dim)
+        self.pool = nn.AdaptiveAvgPool1d(1)
+        self.fc1 = nn.Linear(128, 128)
+        self.fc_emb = nn.Linear(128, emb_dim)
         self.classifier = nn.Linear(emb_dim, num_classes)
         self.drop = nn.Dropout(dropout)
         self.relu = nn.ReLU()
@@ -33,17 +33,17 @@ class MHCNN(nn.Module):
 
     def forward(self, x, return_emb=False, return_logits=False):
         # x: (B, 8, 40)
-        x = x / 128.0       # Scaling, not normalization
+        x = x / 128.0 # Scaling, not normalization
         x1 = self.drop(self.relu(self.conv1(x)))
         x2 = self.drop(self.relu(self.conv2(x)))
         x3 = self.drop(self.relu(self.conv3(x)))
-        x  = self.drop(self.relu(self.conv4(torch.cat((x1, x2, x3), dim=1))))
-        x  = self.pool(x).squeeze(-1)
-        x      = self.drop(self.gelu(self.fc1(x)))
-        emb    = self.fc_emb(x)
+        x = self.drop(self.relu(self.conv4(torch.cat((x1, x2, x3), dim=1))))
+        x = self.pool(x).squeeze(-1)
+        x = self.drop(self.gelu(self.fc1(x)))
+        emb = self.fc_emb(x)
         logits = self.classifier(emb)
         if return_emb and return_logits: return emb, logits
-        if return_emb:                   return emb
+        if return_emb: return emb
         return logits
     
 
@@ -53,10 +53,10 @@ class MLP(nn.Module):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(n_features, 256), nn.ReLU(), nn.Dropout(dropout),
-            nn.Linear(256, 256),        nn.ReLU(), nn.Dropout(dropout),
-            nn.Linear(256, 128),        nn.ReLU(), nn.Dropout(dropout),
+            nn.Linear(256, 256), nn.ReLU(), nn.Dropout(dropout),
+            nn.Linear(256, 128), nn.ReLU(), nn.Dropout(dropout),
         )
-        self.fc_emb     = nn.Linear(128, emb_dim)
+        self.fc_emb = nn.Linear(128, emb_dim)
         self.classifier = nn.Linear(emb_dim, num_classes)
         self.apply(self._init)
 
@@ -67,11 +67,11 @@ class MLP(nn.Module):
 
     def forward(self, x, return_emb=False, return_logits=False):
         # x: (B, 8)
-        x      = self.net(x)
-        emb    = self.fc_emb(x)
+        x = self.net(x)
+        emb = self.fc_emb(x)
         logits = self.classifier(emb)
         if return_emb and return_logits: return emb, logits
-        if return_emb:                   return emb
+        if return_emb: return emb
         return logits
 
 
@@ -86,11 +86,11 @@ class LSTM(nn.Module):
             batch_first=True,
             dropout=dropout if num_layers > 1 else 0.0
         )
-        self.fc1        = nn.Linear(hidden, 128)
-        self.fc_emb     = nn.Linear(128, emb_dim)
+        self.fc1 = nn.Linear(hidden, 128)
+        self.fc_emb = nn.Linear(128, emb_dim)
         self.classifier = nn.Linear(emb_dim, num_classes)
-        self.drop       = nn.Dropout(dropout)
-        self.gelu       = nn.GELU()
+        self.drop = nn.Dropout(dropout)
+        self.gelu = nn.GELU()
         self.apply(self._init)
 
     def _init(self, m):
@@ -103,9 +103,9 @@ class LSTM(nn.Module):
         x = x / 128.0
         x = x.permute(0, 2, 1)           # (B, 40, 8)
         _, (h_n, _) = self.lstm(x)
-        x      = h_n[-1]                 # (B, hidden)
-        x      = self.drop(self.gelu(self.fc1(x)))
-        emb    = self.fc_emb(x)
+        x = h_n[-1]                 # (B, hidden)
+        x = self.drop(self.gelu(self.fc1(x)))
+        emb = self.fc_emb(x)
         logits = self.classifier(emb)
         if return_emb and return_logits: return emb, logits
         if return_emb:                   return emb
@@ -127,11 +127,11 @@ class LSTM_HCF(nn.Module):
             batch_first=True,
             dropout=dropout if num_layers > 1 else 0.0
         )
-        self.fc1        = nn.Linear(hidden, 128)
-        self.fc_emb     = nn.Linear(128, emb_dim)
+        self.fc1 = nn.Linear(hidden, 128)
+        self.fc_emb = nn.Linear(128, emb_dim)
         self.classifier = nn.Linear(emb_dim, num_classes)
-        self.drop       = nn.Dropout(dropout)
-        self.gelu       = nn.GELU()
+        self.drop = nn.Dropout(dropout)
+        self.gelu = nn.GELU()
         self.apply(self._init)
 
     def _init(self, m):
@@ -142,12 +142,12 @@ class LSTM_HCF(nn.Module):
     def forward(self, x, return_emb=False, return_logits=False):
         # x: (B, n_sub, 8)
         _, (h_n, _) = self.lstm(x)
-        x      = h_n[-1]                 # (B, hidden)
-        x      = self.drop(self.gelu(self.fc1(x)))
-        emb    = self.fc_emb(x)
+        x = h_n[-1]                 # (B, hidden)
+        x = self.drop(self.gelu(self.fc1(x)))
+        emb = self.fc_emb(x)
         logits = self.classifier(emb)
         if return_emb and return_logits: return emb, logits
-        if return_emb:                   return emb
+        if return_emb: return emb
         return logits
 
 
@@ -162,8 +162,8 @@ class CNN(nn.Module):
         self.conv2 = nn.Conv1d(32,  128, kernel_size=3, padding='same')
         self.conv3 = nn.Conv1d(128, 128, kernel_size=3, padding='same')
         self.pool  = nn.AdaptiveAvgPool1d(1)
-        self.fc1        = nn.Linear(128, 128)
-        self.fc_emb     = nn.Linear(128, emb_dim)
+        self.fc1 = nn.Linear(128, 128)
+        self.fc_emb = nn.Linear(128, emb_dim)
         self.classifier = nn.Linear(emb_dim, num_classes)
         self.drop = nn.Dropout(dropout)
         self.relu = nn.ReLU()
@@ -182,11 +182,11 @@ class CNN(nn.Module):
         x = self.drop(self.relu(self.conv2(x)))
         x = self.drop(self.relu(self.conv3(x)))
         x = self.pool(x).squeeze(-1)
-        x      = self.drop(self.gelu(self.fc1(x)))
-        emb    = self.fc_emb(x)
+        x = self.drop(self.gelu(self.fc1(x)))
+        emb = self.fc_emb(x)
         logits = self.classifier(emb)
         if return_emb and return_logits: return emb, logits
-        if return_emb:                   return emb
+        if return_emb: return emb
         return logits
 
 class CNN_HCF(nn.Module):
@@ -201,8 +201,8 @@ class CNN_HCF(nn.Module):
         self.conv1 = nn.Conv1d(n_feat, 64,  kernel_size=3, padding='same')
         self.conv2 = nn.Conv1d(64,    128,  kernel_size=3, padding='same')
         self.pool  = nn.AdaptiveAvgPool1d(1)
-        self.fc1        = nn.Linear(128, 128)
-        self.fc_emb     = nn.Linear(128, emb_dim)
+        self.fc1 = nn.Linear(128, 128)
+        self.fc_emb = nn.Linear(128, emb_dim)
         self.classifier = nn.Linear(emb_dim, num_classes)
         self.drop = nn.Dropout(dropout)
         self.relu = nn.ReLU()
@@ -219,11 +219,11 @@ class CNN_HCF(nn.Module):
         x = self.drop(self.relu(self.conv1(x)))
         x = self.drop(self.relu(self.conv2(x)))
         x = self.pool(x).squeeze(-1)              # (B, 128)
-        x      = self.drop(self.gelu(self.fc1(x)))
-        emb    = self.fc_emb(x)
+        x = self.drop(self.gelu(self.fc1(x)))
+        emb = self.fc_emb(x)
         logits = self.classifier(emb)
         if return_emb and return_logits: return emb, logits
-        if return_emb:                   return emb
+        if return_emb: return emb
         return logits
 
 
@@ -296,12 +296,11 @@ class MHCNN_GRL(nn.Module):
         x = torch.cat((x1, x2, x3), 1)
         x = self.relu(self.conv4(x))
         x = self.drop(x)
-
         x = self.pool(x).squeeze(-1)
         # x = x.flatten(1)
-
         x = self.fc1(x)
         x = self.gelu(x)
+        x = self.drop(x)
         emb = self.fc_emb(x)
 
         logits = self.classifier(emb)
@@ -384,7 +383,7 @@ def _balanced_mean(loss, logits, targets):
 
 
 class STDLoss(nn.Module):
-    def __init__(self, alpha=1.0):
+    def __init__(self, alpha=1.0, weight=None):
         super().__init__()
         self.alpha = alpha
         self.ce = nn.CrossEntropyLoss(reduction="none", weight=None)

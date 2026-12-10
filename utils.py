@@ -47,7 +47,7 @@ EPOCHS = 300; BATCH_SIZE = 64; DROPOUT = 0.2; PATIENCE = 15
 LR_FACTOR = 0.6; LR_PATIENCE = 7; LR_INIT = 5e-4; LR_MIN = 1e-6
 
 RN_PRIOR_WEIGHT = 1
-N_SUB     = 4      
+N_SUB = 4      
 
 N_SUBJECTS = 306; MARGIN = 0.5; W_HARD = 1.0; W_SOFT = 0.0
 ALPHA_START = 0.01; ALPHA_END = 0.25; WARMUP = 25
@@ -231,9 +231,9 @@ def normalize_features(tr, va, te):
     te_2d = te.reshape(-1, shape_te[-1])
 
     scaler = StandardScaler()
-    tr_2d  = scaler.fit_transform(tr_2d)   # fit + transform on train
-    va_2d  = scaler.transform(va_2d)       # transform only
-    te_2d  = scaler.transform(te_2d)       # transform only
+    tr_2d = scaler.fit_transform(tr_2d)   # fit + transform on train
+    va_2d = scaler.transform(va_2d)       # transform only
+    te_2d = scaler.transform(te_2d)       # transform only
 
     return (np.nan_to_num(tr_2d.reshape(shape_tr), nan=0.0, 
             posinf=0.0, neginf=0.0).astype(np.float32),
