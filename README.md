@@ -10,7 +10,7 @@ There is also an optional physics layer (inertia, damping, acceleration limit) f
 
 ## Paper
 
-This paper uses both repositories: https://doi.org/10.48550/arXiv.2610.24802
+This paper uses both repositories (paper 1): https://doi.org/10.48550/arXiv.2610.24802
 
 - [EPN612_Cross_User](https://github.com/A-R-Hariri/EPN612_Cross_User): trains the calibration-free (cross-user) models and gives the offline results.
 - This repository: runs the online study with those models and gives the online results.
