@@ -148,13 +148,13 @@ MODEL_ORDER = [
 DISPLAY_NAMES = {
     "within_mhcnn_raw_base-ft-5": "FT-5",
     "within_mhcnn_raw_base-ft-1": "FT-1",
-    "within_cnnhcf_raw_base-5":   "Within-5",
+    "within_cnnhcf_raw_base-5": "Within-5",
     "cross_mhcnn_segmented_base": "Segmented",
-    "cross_mhcnn_raw_base-rn":    "RunNorm",
-    "cross_mhcnn_raw_base":       "Base",
-    "cross_mhcnn_raw_1va":        "Proto",
-    "cross_mhcnn_raw_rest":       "RestLoss",
-    "cross_mhcnn_raw_trp":        "Triplet",
+    "cross_mhcnn_raw_base-rn": "RunNorm",
+    "cross_mhcnn_raw_base": "Base",
+    "cross_mhcnn_raw_1va": "Proto",
+    "cross_mhcnn_raw_rest": "RestLoss",
+    "cross_mhcnn_raw_trp": "Triplet",
 }
 
 
