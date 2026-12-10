@@ -17,6 +17,9 @@ from fitts import Dashboard, QApplication
 
 SEED = 13
 random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
+PATH = PICKLE_PATH
+FEATURE_LIST = ['WENG']
+FEATURE_DIC = {'WENG_fs': SAMPLING_RATE}
 
 class MultiModelWrapper(nn.Module):
     def __init__(self, models_dict, shared_context, 
