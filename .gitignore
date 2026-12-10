@@ -24,7 +24,7 @@
 /figures
 /fitts_results
 /Analysis
-/paper*
+/paper*/
 /runnorm_diagnostic
 *test*
 *.csv
