@@ -20,15 +20,15 @@ from utils import *
 
 VEL_CONSTANT = 20.0
  
-MODEL_DICT = {  'cross_mhcnn_raw_base':  'b',
-                'cross_mhcnn_raw_1va':  '1',
+MODEL_DICT = {  'cross_mhcnn_raw_base': 'b',
+                'cross_mhcnn_raw_1va': '1',
                 'cross_mhcnn_raw_base-rn':  'n',
-                'cross_mhcnn_raw_rest':  'r',
-                'cross_mhcnn_raw_trp':  't',
+                'cross_mhcnn_raw_rest': 'r',
+                'cross_mhcnn_raw_trp': 't',
                 'cross_mhcnn_segmented_base': 's',
-                'within_cnnhcf_raw_base-5':  'w',
-                'within_mhcnn_raw_base-ft-1':  'f',
-                'within_mhcnn_raw_base-ft-5':  '5',
+                'within_cnnhcf_raw_base-5': 'w',
+                'within_mhcnn_raw_base-ft-1': 'f',
+                'within_mhcnn_raw_base-ft-5': '5',
                 }
 
 # Placeholder for the proxy object initialized in main.py
